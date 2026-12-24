@@ -17,7 +17,7 @@ This repository contains Valkyrie V2.0.0-rc.1, the first release candidate for t
 
 Explore the complete Valkyrie V2 assembly directly in Autodesk Fusion:
 
-**➡️ [Open the Valkyrie V2 Fusion 360 Model](https://a360.co/4qquDOy)**
+**➡️ [Open the Valkyrie V2 Fusion 360 Model](https://a360.co/4jWV6mN)**
 
 The online model includes the latest public design and allows you to inspect the complete assembly and individual components directly in your browser or Fusion 360.
 
