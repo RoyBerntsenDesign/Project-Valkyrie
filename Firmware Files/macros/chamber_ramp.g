@@ -44,11 +44,18 @@ if var.Chamber_Ramping
     ;~~~~~ chamber heating requested ~~~~~
 
     if heat.heaters[var.heater_number].standby != 0
-
-        ; keep chamber circulation fan running
-        M106 P{var.fan_number} S1
+        echo heat.heaters[var.heater_number].model.pid.used
 
 
+        ; keep chamber circulation fan running set speeds for PID and Bang Bang
+        if heat.heaters[var.heater_number].model.pid.used = false
+            M106 P{var.fan_number} S1
+            echo "fan 100%" 
+
+        else
+            M106 P{var.fan_number} S0.9
+            echo "fan 90%" 
+        
         ;~~~~~ active target differs from final requested target ~~~~~
 
         if heat.heaters[var.heater_number].active != heat.heaters[var.heater_number].standby
@@ -127,8 +134,8 @@ if var.Chamber_Ramping
     else
 
         ; clear bed target while idle
-        if state.status == "idle"
-            M140 S0
+        ; if state.status == "idle"
+            ; M140 S0
 
         ; clear chamber active target
         M141 H{var.heater_number} S0
@@ -144,8 +151,8 @@ if var.Chamber_Ramping
     ; CHAMBER FAN COOLDOWN
     ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    if heat.heaters[var.heater_number].state == "off" && heat.heaters[var.heater_number].current >= 40
-        M106 P{var.fan_number} S1
+    if heat.heaters[var.heater_number].state == "off" && heat.heaters[var.heater_number].current >= 50
+        M106 P{var.fan_number} S0.9
 
-    elif heat.heaters[var.heater_number].state == "off" && heat.heaters[var.heater_number].current < 40
+    elif heat.heaters[var.heater_number].state == "off" && heat.heaters[var.heater_number].current < 50
         M106 P{var.fan_number} S0
