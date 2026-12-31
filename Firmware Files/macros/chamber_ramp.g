@@ -44,17 +44,13 @@ if var.Chamber_Ramping
     ;~~~~~ chamber heating requested ~~~~~
 
     if heat.heaters[var.heater_number].standby != 0
-        echo heat.heaters[var.heater_number].model.pid.used
-
 
         ; keep chamber circulation fan running set speeds for PID and Bang Bang
         if heat.heaters[var.heater_number].model.pid.used = false
             M106 P{var.fan_number} S1
-            echo "fan 100%" 
 
         else
             M106 P{var.fan_number} S0.9
-            echo "fan 90%" 
         
         ;~~~~~ active target differs from final requested target ~~~~~
 
