@@ -26,7 +26,7 @@ The online model includes the latest public design and allows you to inspect the
 | System | Specification |
 | --- | --- |
 | Architecture | CoreXY |
-| Build volume | 330 × 300 × 280 mm |
+| Build volume | 330 × 300 × 275 mm |
 | Bed plate | 350 × 350 × 8 mm cast aluminium 5083 |
 | Build sheet | 330 × 330 mm removable build sheet |
 | XY motion | External dual-motor CoreXY with all-metal MGN12 linear rails |
